@@ -1,0 +1,26 @@
+{
+  "name": "travelease-platform",
+  "version": "2.0.0",
+  "description": "TravelEase - Full-stack Travel Planning & Booking Platform with Amadeus Flights, Google Places, Maps, Weather, and Supabase Auth/DB",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js"
+  },
+  "keywords": [
+    "travel",
+    "flights",
+    "amadeus",
+    "supabase",
+    "google-places",
+    "itinerary-planner"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0"
+  }
+}

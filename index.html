@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelEase | Discover India & World Group Tours, Vacation Packages & Trip Planner</title>
+  <meta name="description"
+    content="Explore handcrafted Indian & International group tour packages, custom day-by-day itineraries, transparent INR pricing, and multilingual travel assistance on TravelEase.">
+  <meta name="keywords"
+    content="group tours India, Kesari group tours style, Kashmir tour package, Kerala packages, Rajasthan royal holiday, Europe tours from India, Dubai package, trip planner India">
+  <meta property="og:title" content="TravelEase | Discover Your Next Journey">
+  <meta property="og:description"
+    content="Explore destinations, plan your perfect trip and travel with confidence across India and worldwide.">
+  <meta property="og:type" content="website">
+
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css?v=20261216c">
+  <link rel="stylesheet" href="css/upgrade.css?v=20261216c">
+</head>
+
+<body>
+
+  <!-- ==========================================================================
+       1. HEADER / NAVIGATION (Top Bar & Sticky Navigation)
+       ========================================================================== -->
+  <div class="top-bar" role="complementary" aria-label="Customer Support Bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <div class="top-item">
+          <span>📞 Toll Free (India):</span>
+          <a href="tel:18002093333" class="toll-free-pill">1800 209 3333</a>
+        </div>
+        <div class="top-item">
+          <span>⏰ 24x7 Customer Helpdesk</span>
+        </div>
+        <div class="top-item">
+          <span>📍 150+ Branches Across India</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <div class="top-item">
+          <span>Currency: <strong>INR (₹)</strong></span>
+        </div>
+        <div class="top-item">
+          <span>Language: <strong>English / हिन्दी / मराठी</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- TravelEase Logo -->
+      <a href="#hero" class="brand-logo" aria-label="TravelEase Home">
+        <div class="logo-icon-wrap" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <div>Travel<span class="accent">Ease</span></div>
+      </a>
+
+      <!-- Primary Navigation Links -->
+      <nav class="main-nav" id="mainNavigation" aria-label="Main Navigation">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#explore-destinations" class="nav-link">Destinations</a>
+        <a href="#flights-section" class="nav-link">Flights</a>
+        <a href="#restaurants-section" class="nav-link">Dining</a>
+        <a href="#bookings-section" class="nav-link">Bookings</a>
+        <a href="#group-tours" class="nav-link">Tours <span class="nav-badge-tag">Popular</span></a>
+        <a href="#maps-weather-section" class="nav-link">Maps &amp; Weather</a>
+        <a href="#trip-planner" class="nav-link">Planner</a>
+        <a href="#translate-section" class="nav-link">Assistant</a>
+        <a href="#dashboard-section" class="nav-link">Dashboard</a>
+      </nav>
+
+      <!-- Action Buttons & Controls -->
+      <div class="header-actions">
+        <!-- Search Trigger -->
+        <a href="#hero" class="icon-action-btn" aria-label="Search Tours">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+
+        <!-- Saved Trips Trigger -->
+        <button class="icon-action-btn" onclick="openSavedDrawer()" aria-label="View Saved Trips">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+          <span class="counter-badge" id="savedCountBadge">0</span>
+        </button>
+
+        <!-- User Profile / Auth Button Area -->
+        <div class="user-auth-wrapper" id="userAuthWrapper">
+          <button class="btn btn-outline btn-sm auth-trigger-btn" id="signInBtn" onclick="openAuthModal('signin')"
+            style="display:flex; align-items:center; gap:0.4rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span id="signInBtnLabel">Sign In</span>
+          </button>
+
+          <div class="user-dropdown-menu" id="userDropdownMenu" style="display:none;">
+            <div class="dropdown-user-header">
+              <div class="dropdown-avatar" id="dropdownAvatar">U</div>
+              <div class="dropdown-user-info">
+                <strong id="dropdownUserName">User Name</strong>
+                <div id="dropdownUserEmail">user@example.com</div>
+              </div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <a href="javascript:void(0)" onclick="openDashboardSection('overview')" class="dropdown-item">
+              <span>🧳 My Travel Dashboard</span>
+            </a>
+            <a href="javascript:void(0)" onclick="openSavedDrawer(); closeUserDropdown();" class="dropdown-item">
+              <span>❤️ Saved Tours &amp; Wishlist</span>
+            </a>
+            <a href="#flights-section" onclick="closeUserDropdown();" class="dropdown-item">
+              <span>🛫 Search Live Flights</span>
+            </a>
+            <a href="#group-tours" onclick="closeUserDropdown();" class="dropdown-item">
+              <span>✈️ Explore Group Tours</span>
+            </a>
+            <a href="#translate-section" onclick="closeUserDropdown();" class="dropdown-item">
+              <span>🗣️ Travel Assistant</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <button type="button" onclick="handleSignOut()" class="dropdown-item logout-item">
+              <span>🚪 Sign Out</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="hamburger-btn" id="mobileNavToggle" onclick="toggleMobileNav()" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       2. HERO SECTION & SEARCH CONSOLE
+       ========================================================================== -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-glow"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span>✨ India's Premier Guided Group Tours & Custom Holidays</span>
+      </div>
+      <h1 class="hero-title">
+        Discover Your <span class="highlight">Next Journey</span>
+      </h1>
+      <p class="hero-subtitle">
+        Explore destinations, search live flights, discover verified restaurants, check weather &amp; maps, and plan
+        your trip with confidence.
+      </p>
+
+      <!-- Quick Platform Mode Switcher -->
+      <div class="hero-mode-tabs" role="navigation" aria-label="Quick Platform Tools">
+        <a href="#group-tours" class="hero-mode-tab active">🗺️ Group Tours</a>
+        <a href="#flights-section" class="hero-mode-tab">✈️ Live Flights</a>
+        <a href="#restaurants-section" class="hero-mode-tab">🍽️ Restaurants</a>
+        <a href="#bookings-section" class="hero-mode-tab">🏨 Hotels &amp; Bookings</a>
+        <a href="#maps-weather-section" class="hero-mode-tab">🌦️ Maps &amp; Weather</a>
+      </div>
+
+      <!-- Large Travel Search Console -->
+      <div class="search-console-card">
+        <form class="search-form-grid" id="heroSearchForm">
+          <!-- Destination Field -->
+          <div class="search-field">
+            <div class="search-field-icon">📍</div>
+            <div class="search-field-content">
+              <label for="heroSearchInput" class="search-label">Where do you want to go?</label>
+              <input type="text" id="heroSearchInput" class="search-input"
+                placeholder="Destination, state, country or attraction...">
+            </div>
+          </div>
+
+          <!-- Date Selector -->
+          <div class="search-field">
+            <div class="search-field-icon">📅</div>
+            <div class="search-field-content">
+              <label for="heroDateInput" class="search-label">Departure Date</label>
+              <input type="date" id="heroDateInput" class="search-input">
+            </div>
+          </div>
+
+          <!-- Travellers Selector -->
+          <div class="search-field">
+            <div class="search-field-icon">👥</div>
+            <div class="search-field-content">
+              <label for="heroGuestsSelect" class="search-label">Number of Travellers</label>
+              <select id="heroGuestsSelect" class="search-input" style="cursor:pointer;">
+                <option value="1">1 Solo Traveller</option>
+                <option value="2" selected>2 Adults (Couple)</option>
+                <option value="3">3 Travellers (Small Family)</option>
+                <option value="4">4 Travellers (Family Group)</option>
+                <option value="6">6+ Travellers (Group Tour)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Search CTA Button -->
+          <button type="submit" class="btn btn-primary search-submit-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Search Tours
+          </button>
+        </form>
+      </div>
+
+      <!-- Popular Destination Chips -->
+      <div class="quick-chips-wrapper">
+        <span class="quick-chips-label">Popular Searches:</span>
+        <button class="chip-btn" data-dest="Kashmir">Kashmir</button>
+        <button class="chip-btn" data-dest="Goa">Goa</button>
+        <button class="chip-btn" data-dest="Kerala">Kerala</button>
+        <button class="chip-btn" data-dest="Rajasthan">Rajasthan</button>
+        <button class="chip-btn" data-dest="Himachal">Himachal Pradesh</button>
+        <button class="chip-btn" data-dest="Northeast India">Northeast India</button>
+        <button class="chip-btn" data-dest="Dubai">Dubai</button>
+        <button class="chip-btn" data-dest="Europe">Europe</button>
+        <button class="chip-btn" data-dest="Japan">Japan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       3. EXPLORE DESTINATIONS
+       ========================================================================== -->
+  <section class="section-padding" id="explore-destinations" style="background:#ffffff;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Handpicked Getaways</span>
+        <h2 class="section-title">Explore Iconic Destinations</h2>
+        <p class="section-subtitle">From snow-capped Himalayan peaks to tranquil southern backwaters and exotic world
+          capitals.</p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="category-scroll-nav" role="tablist">
+        <button class="category-pill active" data-category="India">🇮🇳 India</button>
+        <button class="category-pill" data-category="International">✈️ International</button>
+        <button class="category-pill" data-category="Beaches">🏖️ Beaches</button>
+        <button class="category-pill" data-category="Mountains">🏔️ Mountains</button>
+        <button class="category-pill" data-category="Heritage">🏰 Heritage</button>
+        <button class="category-pill" data-category="Adventure">🧗 Adventure</button>
+        <button class="category-pill" data-category="Spiritual">🛕 Spiritual</button>
+        <button class="category-pill" data-category="Family">👨‍👩‍👧‍👦 Family</button>
+        <button class="category-pill" data-category="Honeymoon">💍 Honeymoon</button>
+        <button class="category-pill" data-category="Weekend Getaways">🚗 Weekend Getaways</button>
+      </div>
+
+      <!-- Destination Cards Grid -->
+      <div class="destinations-grid" id="destinationsGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4, 5, 6, 7. GROUP TOUR MARKETPLACE (Kesari-Inspired Architecture)
+       ========================================================================== -->
+  <section class="section-padding" id="group-tours" style="background:#f8fafc; border-top:1px solid #e2e8f0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">All-Inclusive Holidays</span>
+        <h2 class="section-title">Popular Group Tours</h2>
+        <p class="section-subtitle">Stress-free guided travel with experienced tour managers, handpicked 4-star hotels,
+          delicious meals, and confirmed departures.</p>
+      </div>
+
+      <div class="tours-marketplace-layout">
+        <!-- 5. Advanced Tour Filter Sidebar -->
+        <aside class="filter-sidebar" id="filterSidebar">
+          <div class="filter-header">
+            <h3>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+              Filter Tours
+            </h3>
+            <button class="filter-clear-btn" onclick="resetAllFilters()">Clear All</button>
+          </div>
+
+          <!-- Region Filter -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Domestic / International</h4>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <input type="radio" name="filter-region" value="all" checked>
+                <span>All Destinations</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="filter-region" value="Domestic">
+                <span>Domestic (India)</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="filter-region" value="International">
+                <span>International</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Budget Bands -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Budget per Person</h4>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-budget" value="b1">
+                <span>₹10,000 – ₹25,000</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-budget" value="b2">
+                <span>₹25,000 – ₹50,000</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-budget" value="b3">
+                <span>₹50,000 – ₹1,00,000</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-budget" value="b4">
+                <span>₹1,00,000+</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Duration Filter -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Duration</h4>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-duration" value="d1">
+                <span>1 – 4 Days</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-duration" value="d2">
+                <span>5 – 7 Days</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-duration" value="d3">
+                <span>8 – 12 Days</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-duration" value="d4">
+                <span>12+ Days</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Travel Month -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Travel Month</h4>
+            <select id="filterMonthSelect" class="form-control" style="font-size:0.875rem;">
+              <option value="all">Any Travel Month</option>
+              <option value="October">October 2026 (Festive / Autumn)</option>
+              <option value="November">November 2026 (Winter Start)</option>
+              <option value="December">December 2026 (Year End Holidays)</option>
+              <option value="January">January 2027 (New Year)</option>
+              <option value="March">March 2027 (Spring Blossom)</option>
+            </select>
+          </div>
+
+          <!-- Tour Type -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Tour Style / Theme</h4>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-type" value="Family">
+                <span>Family Special</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-type" value="Couple">
+                <span>Honeymoon & Couple</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-type" value="Senior-friendly">
+                <span>Senior Friendly</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-type" value="Adventure">
+                <span>Adventure & Trekking</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="checkbox" name="filter-type" value="Weekend Getaways">
+                <span>Weekend Getaway</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Rating -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">Customer Rating</h4>
+            <div class="filter-options-list">
+              <label class="filter-checkbox-label">
+                <input type="radio" name="filter-rating" value="0" checked>
+                <span>Any Rating</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="filter-rating" value="4.8">
+                <span>★ 4.8 & Above (Top Rated)</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <input type="radio" name="filter-rating" value="4.5">
+                <span>★ 4.5 & Above</span>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%; margin-top:1rem;" onclick="toggleMobileFilters()">
+            Apply Filters
+          </button>
+        </aside>
+
+        <!-- Tours Main Listing Content -->
+        <main class="tours-main-content">
+          <!-- 6. Toolbar (Sorting & Mobile Trigger) -->
+          <div class="tours-toolbar">
+            <div class="results-count-wrap">
+              <h2 id="toursResultCount">Loading Tours...</h2>
+              <p>All tours include guaranteed departures and transparent pricing.</p>
+            </div>
+
+            <div class="toolbar-controls">
+              <button class="btn btn-outline btn-sm mobile-filter-trigger" onclick="toggleMobileFilters()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="4" y1="21" x2="4" y2="14"></line>
+                  <line x1="4" y1="10" x2="4" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12" y2="3"></line>
+                  <line x1="20" y1="21" x2="20" y2="16"></line>
+                  <line x1="20" y1="12" x2="20" y2="3"></line>
+                </svg>
+                Filters
+              </button>
+
+              <div class="sort-dropdown-wrap">
+                <label for="tourSortSelect">Sort by:</label>
+                <select id="tourSortSelect" class="sort-select">
+                  <option value="recommended">Recommended</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="rating">Highest Rated</option>
+                  <option value="duration">Shortest Duration</option>
+                  <option value="popular">Most Popular</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Tour Cards Grid (Horizontal Layout with Route & Inclusions) -->
+          <div class="tours-list-grid" id="toursListGrid">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4B. REAL-TIME FLIGHT SEARCH & COMPARISON (Amadeus API + Partner Booking)
+       ========================================================================== -->
+  <section class="section-padding" id="flights-section" style="background:#ffffff; border-top:1px solid #e2e8f0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Real-Time Aviation Data</span>
+        <h2 class="section-title">Search &amp; Compare Live Flights</h2>
+        <p class="section-subtitle">Search one-way or round-trip flights with real schedules, baggage rules, direct vs
+          connecting options, and authorized partner booking.</p>
+      </div>
+
+      <div class="flight-search-shell">
+        <div class="flight-trip-toggles">
+          <div class="trip-type-pills" role="tablist">
+            <button type="button" class="trip-pill active"
+              onclick="setFlightTripType('round-trip', this)">Round-Trip</button>
+            <button type="button" class="trip-pill" onclick="setFlightTripType('one-way', this)">One-Way</button>
+          </div>
+          <label
+            style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.875rem; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="flightNonStopCheck"> Direct / Non-stop flights only
+          </label>
+        </div>
+
+        <form onsubmit="searchLiveFlights(event)">
+          <div class="flight-form-grid">
+            <div class="form-group autocomplete-wrap">
+              <div
+                style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; margin-bottom:0.25rem;">
+                <label class="form-label" for="flightOriginInput" style="margin-bottom:0;">From (City / IATA)</label>
+                <span class="dest-count-pill" id="originDestCountBadge">65 destinations</span>
+              </div>
+              <div class="autocomplete-input-row">
+                <input type="text" id="flightOriginInput" class="form-control" value="Mumbai (BOM)" data-iata="BOM"
+                  placeholder="Click or type city / airport..." autocomplete="off"
+                  oninput="handleAirportInput(this, 'originAirportDropdown')"
+                  onfocus="this.select(); openAllAirportsDropdown(this, 'originAirportDropdown')"
+                  onclick="openAllAirportsDropdown(this, 'originAirportDropdown')" required>
+                <button type="button" class="autocomplete-toggle-btn"
+                  onclick="toggleAirportDropdown('flightOriginInput', 'originAirportDropdown')"
+                  title="Browse all destinations" aria-label="Browse all origin destinations">▼</button>
+              </div>
+              <div id="originAirportDropdown" class="autocomplete-dropdown"></div>
+            </div>
+
+            <div class="form-group" style="display:flex; align-items:flex-end; justify-content:center;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="swapFlightAirports()" title="Swap Airports"
+                style="width:100%;">⇄ Swap</button>
+            </div>
+
+            <div class="form-group autocomplete-wrap">
+              <div
+                style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; margin-bottom:0.25rem;">
+                <label class="form-label" for="flightDestInput" style="margin-bottom:0;">To (City / IATA)</label>
+                <span class="dest-count-pill" id="destDestCountBadge">65 destinations</span>
+              </div>
+              <div class="autocomplete-input-row">
+                <input type="text" id="flightDestInput" class="form-control" value="Srinagar (Kashmir Valley) (SXR)"
+                  data-iata="SXR" placeholder="Click or type city / airport..." autocomplete="off"
+                  oninput="handleAirportInput(this, 'destAirportDropdown')"
+                  onfocus="this.select(); openAllAirportsDropdown(this, 'destAirportDropdown')"
+                  onclick="openAllAirportsDropdown(this, 'destAirportDropdown')" required>
+                <button type="button" class="autocomplete-toggle-btn"
+                  onclick="toggleAirportDropdown('flightDestInput', 'destAirportDropdown')"
+                  title="Browse all destinations" aria-label="Browse all destination cities">▼</button>
+              </div>
+              <div id="destAirportDropdown" class="autocomplete-dropdown"></div>
+            </div>
+
+            <div class="form-group">
+              <div
+                style="display:flex; justify-content:space-between; align-items:center; gap:0.35rem; margin-bottom:0.25rem;">
+                <label class="form-label" for="flightDepartDate" style="margin-bottom:0;">Departure Date</label>
+                <span class="dest-count-pill" id="flightTodayDateBadge">Today</span>
+              </div>
+              <input type="date" id="flightDepartDate" class="form-control"
+                onchange="syncFlightReturnMinDate(); updateFlightDateDisplay();" required>
+              <div class="flight-date-human-pill" id="flightSelectedDepartLabel"></div>
+            </div>
+
+            <div class="form-group" id="flightReturnDateGroup">
+              <label class="form-label" for="flightReturnDate">Return Date</label>
+              <input type="date" id="flightReturnDate" class="form-control" onchange="updateFlightDateDisplay()">
+              <div class="flight-date-human-pill" id="flightSelectedReturnLabel"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="flightAdultsSelect">Passengers</label>
+              <select id="flightAdultsSelect" class="form-control">
+                <option value="1">1 Adult</option>
+                <option value="2" selected>2 Adults</option>
+                <option value="3">3 Adults</option>
+                <option value="4">4 Adults</option>
+                <option value="6">6 Adults</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="flightCabinSelect">Cabin &amp; Currency</label>
+              <div style="display:flex; gap:0.4rem;">
+                <select id="flightCabinSelect" class="form-control">
+                  <option value="ECONOMY" selected>Economy</option>
+                  <option value="PREMIUM_ECONOMY">Prem. Eco</option>
+                  <option value="BUSINESS">Business</option>
+                </select>
+                <select id="flightCurrencySelect" class="form-control" style="max-width:85px;">
+                  <option value="INR" selected>INR</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <button type="submit" class="btn btn-primary" style="width:100%;">Search Flights</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div id="flightApiStatusContainer"></div>
+      <div class="flight-results-toolbar">
+        <h3 id="flightResultsCount" style="font-size:1.15rem; font-weight:800;">Enter route &amp; dates above to search
+          live flights</h3>
+      </div>
+      <div id="flightResultsList" class="flight-results-list"></div>
+
+      <div id="flightCompareBar" class="flight-compare-bar">
+        <span id="flightCompareCountLabel" style="font-weight:700;">0 flights selected</span>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openFlightCompareModal()">Compare Selected
+          Flights</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4C. REAL RESTAURANT FINDER (Veg, Non-Veg, Jain Verified, Vegan, Family, Budget)
+       ========================================================================== -->
+  <section class="section-padding" id="restaurants-section" style="background:#f8fafc; border-top:1px solid #e2e8f0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Verified Local Dining</span>
+        <h2 class="section-title">Real Restaurant Discovery</h2>
+        <p class="section-subtitle">Find authentic dining for every destination with dietary transparency, distance,
+          hours, and instant Google Maps directions. Jain food is tagged only when explicitly confirmed.</p>
+      </div>
+
+      <div class="category-scroll-nav" id="restaurantCategoryPills" role="tablist">
+        <button type="button" class="category-pill active" onclick="selectRestaurantCategory('all', this)">🍽️ All
+          Restaurants</button>
+        <button type="button" class="category-pill" onclick="selectRestaurantCategory('Pure Vegetarian', this)">🥗 Pure
+          Vegetarian</button>
+        <button type="button" class="category-pill" onclick="selectRestaurantCategory('Non-Vegetarian', this)">🍗
+          Non-Vegetarian</button>
+        <button type="button" class="category-pill" onclick="selectRestaurantCategory('Jain Food', this)">🪷 Jain Food
+          (Strict)</button>
+        <button type="button" class="category-pill" onclick="selectRestaurantCategory('Vegan', this)">🌱 Vegan</button>
+        <button type="button" class="category-pill"
+          onclick="selectRestaurantCategory('Family Restaurants', this)">👨‍👩‍👧‍👦 Family Restaurants</button>
+        <button type="button" class="category-pill" onclick="selectRestaurantCategory('Budget Restaurants', this)">💰
+          Budget Restaurants</button>
+      </div>
+
+      <form class="restaurant-search-controls" onsubmit="searchRestaurantsLive(event)">
+        <div class="restaurant-filter-grid">
+          <div class="form-group">
+            <label class="form-label" for="restaurantDestInput">Destination or City</label>
+            <input type="text" id="restaurantDestInput" class="form-control" value="Mumbai"
+              placeholder="e.g. Jaipur, Kochi, Srinagar, Dubai, Paris">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="restaurantRatingFilter">Minimum Rating</label>
+            <select id="restaurantRatingFilter" class="form-control">
+              <option value="0" selected>Any Rating</option>
+              <option value="4.0">★ 4.0 &amp; above</option>
+              <option value="4.5">★ 4.5 &amp; above</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="restaurantDistanceFilter">Max Distance</label>
+            <select id="restaurantDistanceFilter" class="form-control">
+              <option value="5">Within 5 km</option>
+              <option value="10">Within 10 km</option>
+              <option value="25" selected>Within 25 km</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="restaurantPriceFilter">Price Range</label>
+            <select id="restaurantPriceFilter" class="form-control">
+              <option value="all" selected>All Budgets</option>
+              <option value="1">₹ Budget</option>
+              <option value="2">₹₹ Moderate</option>
+              <option value="3">₹₹₹ Upscale</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Find Restaurants</button>
+        </div>
+      </form>
+
+      <div id="restaurantApiBanner"></div>
+      <div id="restaurantsGrid" class="restaurants-grid">
+        <div
+          style="grid-column:1/-1; text-align:center; padding:2rem; background:#fff; border-radius:16px; border:1px solid var(--border-light);">
+          Click <strong>Find Restaurants</strong> or select a dietary category above to load live dining places.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4D. DEDICATED REAL BOOKING SYSTEM HUB
+       ========================================================================== -->
+  <section class="section-padding" id="bookings-section" style="background:#ffffff; border-top:1px solid #e2e8f0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Authorized Booking Hub</span>
+        <h2 class="section-title">Book Flights, Hotels, Tours &amp; Experiences</h2>
+        <p class="section-subtitle">Select travel dates and travellers, inspect full conditions and cancellation
+          policies, and connect directly to authorized booking providers with zero fake confirmations.</p>
+      </div>
+
+      <div class="booking-category-tabs" id="bookingCategoryTabs">
+        <button type="button" class="booking-tab-btn active" onclick="switchBookingHubTab('hotel', this)">🏨
+          Hotels</button>
+        <button type="button" class="booking-tab-btn" onclick="switchBookingHubTab('flight', this)">✈️ Flights</button>
+        <button type="button" class="booking-tab-btn" onclick="switchBookingHubTab('tour', this)">🚌 Tour
+          Packages</button>
+        <button type="button" class="booking-tab-btn" onclick="switchBookingHubTab('activity', this)">🎟️ Travel
+          Activities</button>
+        <button type="button" class="booking-tab-btn" onclick="switchBookingHubTab('experience', this)">🎭 Local
+          Experiences</button>
+      </div>
+
+      <div class="booking-params-bar">
+        <div class="form-group">
+          <label class="form-label" for="bookingHubDest">Destination</label>
+          <input type="text" id="bookingHubDest" class="form-control" value="Kashmir"
+            placeholder="e.g. Goa, Dubai, Paris">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bookingHubStartDate">Check-in / Start Date</label>
+          <input type="date" id="bookingHubStartDate" class="form-control" value="2026-12-28">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bookingHubEndDate">Check-out / End Date</label>
+          <input type="date" id="bookingHubEndDate" class="form-control" value="2027-01-03">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bookingHubGuests">Travellers</label>
+          <input type="number" id="bookingHubGuests" class="form-control" value="2" min="1" max="15">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="renderBookingHubCards()">Update Options</button>
+      </div>
+
+      <div id="bookingHubCardsGrid" class="bookings-cards-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4E. INTERACTIVE MAPS & LIVE WEATHER INFORMATION
+       ========================================================================== -->
+  <section class="section-padding" id="maps-weather-section" style="background:#f1f5f9; border-top:1px solid #e2e8f0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Maps, Nearby Essentials &amp; Live Weather</span>
+        <h2 class="section-title">Destination Explorer &amp; Live Forecast</h2>
+        <p class="section-subtitle">Explore tourist attractions, hotels, restaurants, hospitals, pharmacies, ATMs, and
+          transport stations on an interactive map alongside real-time weather.</p>
+      </div>
+
+      <form class="map-toolbar" onsubmit="handleMapWeatherSearch(event)">
+        <input type="text" id="mapWeatherSearchInput" class="form-control" style="max-width:340px;" value="Kashmir"
+          placeholder="Search any city or destination...">
+        <button type="submit" class="btn btn-primary">Explore Map &amp; Weather</button>
+      </form>
+
+      <div class="category-scroll-nav" id="mapCategoryChips" style="margin-bottom:1.25rem;">
+        <button type="button" class="category-pill active" onclick="selectMapPlaceType('tourist_attraction', this)">🏛️
+          Attractions</button>
+        <button type="button" class="category-pill" onclick="selectMapPlaceType('restaurant', this)">🍽️
+          Restaurants</button>
+        <button type="button" class="category-pill" onclick="selectMapPlaceType('lodging', this)">🏨 Hotels</button>
+        <button type="button" class="category-pill" onclick="selectMapPlaceType('hospital', this)">🏥 Hospitals</button>
+        <button type="button" class="category-pill" onclick="selectMapPlaceType('pharmacy', this)">💊
+          Pharmacies</button>
+        <button type="button" class="category-pill" onclick="selectMapPlaceType('atm', this)">🏧 ATMs</button>
+        <button type="button" class="category-pill" onclick="selectMapPlaceType('transit_station', this)">🚉
+          Transport</button>
+      </div>
+
+      <div class="maps-weather-layout">
+        <div class="map-panel-card">
+          <div id="mapApiStatusNote" class="api-status-banner info" style="margin-bottom:0.85rem;">Loading interactive
+            map...</div>
+          <div id="interactiveMapCanvas" class="map-canvas"></div>
+          <div id="nearbyPlacesList" class="nearby-places-list"></div>
+        </div>
+
+        <div class="weather-panel-card" id="liveWeatherPanel">
+          Loading live weather...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4F. PERSONAL TRAVEL DASHBOARD (Supabase RLS Private Workspace)
+       ========================================================================== -->
+  <section class="section-padding" id="dashboard-section" style="background:#ffffff; border-top:1px solid #e2e8f0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Private Member Space</span>
+        <h2 class="section-title">Personal Travel Dashboard</h2>
+        <p class="section-subtitle">Manage your profile, upcoming trips, saved destinations, custom itineraries,
+          favourite restaurants, and verified booking records.</p>
+      </div>
+      <div id="personalDashboardContainer"></div>
+    </div>
+  </section>
+  <!-- ==========================================================================
+       EXPLORE INDIA SHOWCASE
+       ========================================================================== -->
+  <section class="section-padding" style="background:#ffffff;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Incredible Bharat</span>
+        <h2 class="section-title">Explore India's Timeless Wonders</h2>
+        <p class="section-subtitle">Curated regional holidays designed with authentic local experiences, heritage stays,
+          and familiar culinary comforts.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem;">
+        <div
+          style="background:#f8fafc; border-radius:16px; border:1px solid #e2e8f0; padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+          <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=600&q=80"
+            alt="North India" style="border-radius:12px; height:180px; object-fit:cover;">
+          <div>
+            <span class="badge badge-popular">Snow & Valleys</span>
+            <h3 style="font-size:1.25rem; font-weight:700; margin:0.4rem 0;">North India Circuit</h3>
+            <p style="font-size:0.875rem; color:#64748b;">Kashmir shikaras, Shimla snow ranges, and sacred Golden Temple
+              in Amritsar.</p>
+          </div>
+          <button class="btn btn-outline-primary btn-sm" onclick="filterToursByDestName('Kashmir')">View North
+            Tours</button>
+        </div>
+
+        <div
+          style="background:#f8fafc; border-radius:16px; border:1px solid #e2e8f0; padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+          <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=600&q=80"
+            alt="South India" style="border-radius:12px; height:180px; object-fit:cover;">
+          <div>
+            <span class="badge badge-bestseller">Backwaters & Spice</span>
+            <h3 style="font-size:1.25rem; font-weight:700; margin:0.4rem 0;">South India Odyssey</h3>
+            <p style="font-size:0.875rem; color:#64748b;">Alleppey houseboats, Munnar tea hills, Madurai temples, and
+              Mysore royal palaces.</p>
+          </div>
+          <button class="btn btn-outline-primary btn-sm" onclick="filterToursByDestName('Kerala')">View South
+            Tours</button>
+        </div>
+
+        <div
+          style="background:#f8fafc; border-radius:16px; border:1px solid #e2e8f0; padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+          <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=600&q=80"
+            alt="West India" style="border-radius:12px; height:180px; object-fit:cover;">
+          <div>
+            <span class="badge badge-luxury">Forts & Deserts</span>
+            <h3 style="font-size:1.25rem; font-weight:700; margin:0.4rem 0;">Royal Rajasthan & Gujarat</h3>
+            <p style="font-size:0.875rem; color:#64748b;">Amber fort, Lake Pichola, Rann of Kutch white desert, and
+              Somnath jyotirlinga.</p>
+          </div>
+          <button class="btn btn-outline-primary btn-sm" onclick="filterToursByDestName('Rajasthan')">View Royal
+            Tours</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       INTERNATIONAL ADVENTURES SHOWCASE
+       ========================================================================== -->
+  <section class="section-padding" style="background:#f1f5f9;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">World Discovery</span>
+        <h2 class="section-title">International Holiday Highlights</h2>
+        <p class="section-subtitle">Hassle-free foreign tours with visa assistance, Indian chef meals, and expert Indian
+          tour leaders abroad.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.5rem;">
+        <div
+          style="background:#ffffff; border-radius:16px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:var(--shadow-sm);">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=700&q=80"
+            alt="Dubai" style="height:200px; width:100%; object-fit:cover;">
+          <div style="padding:1.5rem;">
+            <span class="badge badge-bestseller">4 Nights / 5 Days</span>
+            <h3 style="font-size:1.3rem; font-weight:800; margin:0.5rem 0;">Dubai & Abu Dhabi Extravaganza</h3>
+            <p style="font-size:0.875rem; color:#64748b; margin-bottom:1rem;">Burj Khalifa 124th floor, 4x4 desert
+              safari, Sheikh Zayed Mosque, and marina dinner cruise.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:#ea580c; font-size:1.3rem;">₹54,000</strong>
+              <button class="btn btn-primary btn-sm" onclick="openTourDetails('tour-dubai-08')">View Details</button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="background:#ffffff; border-radius:16px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:var(--shadow-sm);">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=700&q=80"
+            alt="Europe" style="height:200px; width:100%; object-fit:cover;">
+          <div style="padding:1.5rem;">
+            <span class="badge badge-luxury">9 Nights / 10 Days</span>
+            <h3 style="font-size:1.3rem; font-weight:800; margin:0.5rem 0;">European Grandeur: Paris & Swiss</h3>
+            <p style="font-size:0.875rem; color:#64748b; margin-bottom:1rem;">Eiffel Tower summit, Mt. Titlis cable car,
+              Jungfraujoch Top of Europe, and Rhine Falls.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:#ea580c; font-size:1.3rem;">₹1,65,000</strong>
+              <button class="btn btn-primary btn-sm" onclick="openTourDetails('tour-europe-09')">View Details</button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="background:#ffffff; border-radius:16px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:var(--shadow-sm);">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=700&q=80"
+            alt="Japan" style="height:200px; width:100%; object-fit:cover;">
+          <div style="padding:1.5rem;">
+            <span class="badge badge-popular">7 Nights / 8 Days</span>
+            <h3 style="font-size:1.3rem; font-weight:800; margin:0.5rem 0;">Japan Discovery: Tokyo & Kyoto</h3>
+            <p style="font-size:0.875rem; color:#64748b; margin-bottom:1rem;">Bullet train ride, Mt. Fuji 5th station,
+              Golden Pavilion Kyoto, and teamLab digital museum.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:#ea580c; font-size:1.3rem;">₹1,85,000</strong>
+              <button class="btn btn-primary btn-sm" onclick="openTourDetails('tour-japan-10')">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       9 & 10. TRIP PLANNER & ITINERARY BUILDER & ROUTE OPTIONS
+       ========================================================================== -->
+  <section class="section-padding" id="trip-planner" style="background:#ffffff;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Interactive Itinerary Studio</span>
+        <h2 class="section-title">Custom Trip Planner</h2>
+        <p class="section-subtitle">Prefer a personalized schedule? Choose your travel style, pace, and destination to
+          instantly generate a tailored day-by-day plan with multi-modal route choices.</p>
+      </div>
+
+      <div class="planner-container-box">
+        <form id="tripPlannerForm" onsubmit="event.preventDefault(); generateCustomPlan();">
+          <div class="planner-form-grid">
+            <!-- Destination Select -->
+            <div class="form-group">
+              <label for="plannerDestinationSelect" class="form-label">Destination</label>
+              <select id="plannerDestinationSelect" class="form-control">
+                <option value="Kashmir">Kashmir Valley</option>
+                <option value="Kerala">Kerala (Munnar & Backwaters)</option>
+                <option value="Rajasthan">Rajasthan (Jaipur & Udaipur)</option>
+                <option value="Himachal">Himachal Pradesh (Manali & Shimla)</option>
+                <option value="Goa">Goa Beaches</option>
+                <option value="Dubai">Dubai & UAE</option>
+              </select>
+            </div>
+
+            <!-- Departure & Return Dates -->
+            <div class="form-group">
+              <label for="plannerStartDate" class="form-label">Departure Date</label>
+              <input type="date" id="plannerStartDate" class="form-control" onchange="syncPlannerDatesToDays()">
+            </div>
+
+            <div class="form-group">
+              <label for="plannerEndDate" class="form-label">Return Date</label>
+              <input type="date" id="plannerEndDate" class="form-control" onchange="syncPlannerDatesToDays()">
+            </div>
+
+            <!-- Number of Days -->
+            <div class="form-group">
+              <label for="plannerDaysSelect" class="form-label">Trip Duration</label>
+              <select id="plannerDaysSelect" class="form-control">
+                <option value="3">3 Days (Weekend Short Trip)</option>
+                <option value="5" selected>5 Days (Standard Getaway)</option>
+                <option value="7">7 Days (Complete Experience)</option>
+              </select>
+            </div>
+
+            <!-- Travellers Count -->
+            <div class="form-group">
+              <label for="plannerTravellersInput" class="form-label">Travellers</label>
+              <input type="number" id="plannerTravellersInput" class="form-control" value="2" min="1" max="15">
+            </div>
+
+            <!-- Budget Level -->
+            <div class="form-group">
+              <label for="plannerBudgetSelect" class="form-label">Budget Preference</label>
+              <select id="plannerBudgetSelect" class="form-control">
+                <option value="Pocket-Friendly">Pocket-Friendly (₹15,000–₹25,000)</option>
+                <option value="Comfort Deluxe" selected>Comfort Deluxe (₹25,000–₹45,000)</option>
+                <option value="Luxury Palace">Luxury (₹50,000+)</option>
+              </select>
+            </div>
+
+            <!-- Interests -->
+            <div class="form-group">
+              <label for="plannerInterestSelect" class="form-label">Primary Interest</label>
+              <select id="plannerInterestSelect" class="form-control">
+                <option value="Scenic Nature & Lakes">Scenic Nature & Lakes</option>
+                <option value="Historic Forts & Culture">Historic Forts & Culture</option>
+                <option value="Adventure & Snow Sports">Adventure & Snow Sports</option>
+                <option value="Relaxation & Spa">Relaxation & Spa</option>
+              </select>
+            </div>
+
+            <!-- Travel Pace -->
+            <div class="form-group">
+              <label for="plannerPaceSelect" class="form-label">Travel Pace</label>
+              <select id="plannerPaceSelect" class="form-control">
+                <option value="Relaxed (Late mornings, easy pace)">Relaxed (Late mornings, easy pace)</option>
+                <option value="Balanced (Sightseeing + Leisure)" selected>Balanced (Sightseeing + Leisure)</option>
+                <option value="Fast-Paced (Cover maximum places)">Fast-Paced (Cover maximum places)</option>
+              </select>
+            </div>
+
+            <!-- Transportation Choice -->
+            <div class="form-group">
+              <label for="plannerTransportSelect" class="form-label">Preferred Transit</label>
+              <select id="plannerTransportSelect" class="form-control">
+                <option value="Flight">Flight (Fastest)</option>
+                <option value="Train">Train (Vande Bharat / Express)</option>
+                <option value="Private Cab">Private AC Sedan/SUV</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="planner-submit-row">
+            <button type="submit" class="btn btn-primary btn-lg">
+              ✨ Generate Custom Itinerary & Route Options
+            </button>
+          </div>
+        </form>
+
+        <!-- Generated Plan & Route Options Output -->
+        <div class="generated-plan-results" id="generatedPlanResults">
+          <!-- Summary Banner -->
+          <div class="plan-header-summary">
+            <div>
+              <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff; margin-bottom:0.5rem;">Custom
+                Generated Plan</span>
+              <h3 style="font-size:1.6rem; font-weight:800;" id="planSummaryDest">Kashmir Valley</h3>
+              <p style="font-size:0.9375rem; opacity:0.9;" id="planSummaryMeta">5 Days • 2 Travellers • Balanced</p>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:0.8125rem; opacity:0.8;">Estimated Total Trip Spend:</span>
+              <div style="font-size:2rem; font-weight:800; color:#fdba74;" id="planEstimatedTotalCost">₹48,000</div>
+              <div style="display:flex; gap:0.5rem; justify-content:flex-end; margin-top:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" style="background:#fff; color:#1e3a8a;"
+                  onclick="saveItineraryToSupabase()">💾 Save to Supabase</button>
+                <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.18); color:#fff;"
+                  onclick="viewPlannerRouteOnMap()">🗺️ View Route Map</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Attractions / Restaurants / Hotels to Any Day -->
+          <div class="planner-builder-toolbar">
+            <div class="form-group">
+              <label class="form-label" for="plannerAddDaySelect">Target Day</label>
+              <select id="plannerAddDaySelect" class="form-control">
+                <option value="1">Day 1</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="plannerAddSlotSelect">Time Slot</label>
+              <select id="plannerAddSlotSelect" class="form-control">
+                <option value="Morning">Morning</option>
+                <option value="Afternoon" selected>Afternoon</option>
+                <option value="Evening">Evening</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="plannerAddTypeSelect">Item Type</label>
+              <select id="plannerAddTypeSelect" class="form-control">
+                <option value="attraction">Tourist Attraction</option>
+                <option value="restaurant">Restaurant / Dining</option>
+                <option value="lodging">Hotel / Stay</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="plannerAddNameInput">Place Name</label>
+              <input type="text" id="plannerAddNameInput" class="form-control"
+                placeholder="e.g. Dal Lake Shikara, Saravana Bhavan">
+            </div>
+            <div class="form-group" style="display:flex; align-items:flex-end;">
+              <button type="button" class="btn btn-primary" style="width:100%;" onclick="addCustomItemToPlanner()">+ Add
+                to Day</button>
+            </div>
+          </div>
+
+          <!-- 10. Route Options Comparison Matrix -->
+          <div class="route-options-section">
+            <h4
+              style="font-size:1.2rem; font-weight:800; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+              <span>🧭 Route & Transportation Comparison</span>
+              <span style="font-size:0.75rem; font-weight:600; color:#64748b;">(Compare travel times & approximate
+                costs)</span>
+            </h4>
+            <div class="route-options-grid" id="routeOptionsGrid">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Day-by-Day Detailed Schedule -->
+          <h4 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">🗓️ Day-by-Day Custom Schedule</h4>
+          <div class="plan-days-container" id="planDaysContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       12. TRANSLATION / COMMUNICATION ("Show This to Someone" Card)
+       ========================================================================== -->
+  <section class="section-padding translate-section" id="translate-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" style="background:rgba(255,255,255,0.12); color:#fdba74;">Travel Communication
+          Assistant</span>
+        <h2 class="section-title" style="color:#ffffff;">Multilingual Indian Phrasebook</h2>
+        <p class="section-subtitle" style="color:#cbd5e1;">Never feel lost while traveling! Tap on any phrase to hear
+          pronunciation, or click "Show This to Someone" for an instant large high-contrast display card to show hotel
+          reception, drivers, or restaurant staff.</p>
+      </div>
+
+      <div class="phrasebook-container">
+        <!-- Language Selector -->
+        <div class="lang-selector-bar">
+          <button class="lang-pill-btn active" onclick="switchLanguage('hi', this)">Hindi (हिन्दी)</button>
+          <button class="lang-pill-btn" onclick="switchLanguage('mr', this)">Marathi (मराठी)</button>
+          <button class="lang-pill-btn" onclick="switchLanguage('gu', this)">Gujarati (ગુજરાતી)</button>
+          <button class="lang-pill-btn" onclick="switchLanguage('ta', this)">Tamil (தமிழ்)</button>
+          <button class="lang-pill-btn" onclick="switchLanguage('bn', this)">Bengali (বাংলা)</button>
+          <button class="lang-pill-btn" onclick="switchLanguage('fr', this)">French (Français)</button>
+          <button class="lang-pill-btn" onclick="switchLanguage('ar', this)">Arabic (العربية)</button>
+          <button class="lang-pill-btn" onclick="switchLanguage('ja', this)">Japanese (日本語)</button>
+        </div>
+
+        <!-- Phrasebook Toolbar: Search & Category Filter -->
+        <div class="phrasebook-toolbar">
+          <div class="phrase-search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="phraseSearchInput" class="phrase-search-input"
+              placeholder="Search phrases (e.g. meter, water, vegetarian, hotel, doctor)..."
+              oninput="handlePhraseSearch(this.value)">
+            <button id="phraseSearchClear" class="search-clear-btn" onclick="clearPhraseSearch()" style="display:none;"
+              title="Clear search">✕</button>
+          </div>
+          <div class="phrase-cat-filters">
+            <button class="phrase-cat-pill active" onclick="filterPhraseCategory('all', this)">All Categories</button>
+            <button class="phrase-cat-pill" onclick="filterPhraseCategory('driver', this)">🚕 Taxi & Driver</button>
+            <button class="phrase-cat-pill" onclick="filterPhraseCategory('food', this)">🍲 Food & Dining</button>
+            <button class="phrase-cat-pill" onclick="filterPhraseCategory('hotel', this)">🏨 Hotel & Help</button>
+          </div>
+        </div>
+
+        <!-- Quick Custom Display Card Creator -->
+        <div class="custom-card-creator">
+          <div class="custom-creator-label">
+            <span>✨ <strong>Quick Display Tool:</strong> Need to show an address, room number, or special
+              request?</span>
+          </div>
+          <div class="custom-creator-row">
+            <input type="text" id="customPhraseInput" class="custom-phrase-input"
+              placeholder="e.g. Room 304 - Clean towels please, or Hotel Taj Palace, Colaba"
+              onkeydown="if(event.key==='Enter') showCustomFlashcard()">
+            <button class="btn btn-accent btn-sm" onclick="showCustomFlashcard()">Show Big Screen Card</button>
+          </div>
+        </div>
+
+        <!-- Phrase Cards Grid -->
+        <div class="phrases-category-grid" id="phrasesCategoryGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <!-- Travel Safety, Verified Emergency Contacts, Driving & Cultural Guidance -->
+        <div style="margin-top:2.25rem; padding-top:1.75rem; border-top:1px solid rgba(255,255,255,0.14);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+            <div>
+              <h3 style="color:#ffffff; font-size:1.3rem; font-weight:800;">🧭 Destination Safety, Transport &amp;
+                Cultural Guide</h3>
+              <p style="color:#cbd5e1; font-size:0.85rem;">Verified official emergency numbers, local transit guidance,
+                driving rules, scam awareness, and etiquette.</p>
+            </div>
+            <select id="assistantRegionSelect" class="form-control" style="max-width:220px;"
+              onchange="renderDestinationGuidance(this.value)">
+              <option value="India" selected>India (All States)</option>
+              <option value="UAE">UAE (Dubai &amp; Abu Dhabi)</option>
+              <option value="France">France (Paris &amp; Europe)</option>
+              <option value="Japan">Japan (Tokyo &amp; Kyoto)</option>
+            </select>
+          </div>
+          <div id="assistantGuidanceContent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       14. WHY TRAVELEASE? (Trust & Value Proposition)
+       ========================================================================== -->
+  <section class="section-padding" id="why-travelease" style="background:#ffffff;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Travel With Total Peace Of Mind</span>
+        <h2 class="section-title">Why Choose TravelEase?</h2>
+        <p class="section-subtitle">We blend traditional Indian hospitality with modern technology to deliver seamless,
+          transparent, and unforgettable travel experiences.</p>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon-box">✓</div>
+          <h3>Verified Travel Information</h3>
+          <p>Every hotel, route, and sightseeing landmark is verified on ground by our Indian tour operations team.</p>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon-box">📋</div>
+          <h3>Easy Trip Planning</h3>
+          <p>Effortlessly plan, customize, or book pre-packaged guided group departures with just a few clicks.</p>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon-box">₹</div>
+          <h3>Transparent Pricing</h3>
+          <p>No hidden charges, zero surprise monument fees, and clear breakdown of GST and inclusions.</p>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon-box">✨</div>
+          <h3>Personalized Itineraries</h3>
+          <p>Flexible schedules accommodating dietary requirements (pure veg & Jain catering guaranteed).</p>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon-box">🗣️</div>
+          <h3>Multi-Language Support</h3>
+          <p>Tour managers fluent in Hindi, Marathi, Gujarati, English, and regional Indian languages.</p>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon-box">⚖️</div>
+          <h3>Save & Compare Trips</h3>
+          <p>Compare itineraries side-by-side on duration, hotel ratings, meal plans, and inclusions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       13. TRAVELLER REVIEWS (Verified Experiences)
+       ========================================================================== -->
+  <section class="section-padding" id="reviews-section" style="background:#f8fafc; border-top:1px solid #e2e8f0;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Real Stories From Real Travellers</span>
+        <h2 class="section-title">Loved by 50,000+ Indian Families</h2>
+        <p class="section-subtitle">Hear genuine reviews from couples, seniors, and family groups who explored the world
+          with us.</p>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       15. FAQ SECTION (Accordion)
+       ========================================================================== -->
+  <section class="section-padding" id="faq-section" style="background:#ffffff;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Got Questions?</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know about booking, dietary catering, visas, and
+          cancellations.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item active" onclick="toggleFaqItem(this)">
+          <div class="faq-question">
+            <span>What is included in a TravelEase Group Tour package?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Our group tours are all-inclusive! They cover 4-star comfortable hotel accommodation, all meals (daily
+            breakfast, lunch, and dinner with pure-vegetarian and Jain options prepared by dedicated tour chefs),
+            private sanitized AC coach transportation, monument entry tickets, sightseeing tours, and a dedicated
+            friendly TravelEase Tour Manager throughout the journey.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-question">
+            <span>Do you cater to Pure Vegetarian and Jain meal preferences?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes, absolutely! Catering to pure vegetarian and Jain dietary preferences is our hallmark. On all domestic
+            and international group departures, we ensure nutritious, fresh Indian buffet meals without onion/garlic for
+            guests requesting Jain cuisine.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-question">
+            <span>How does the booking process work?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            You can select your departure date, specify traveller counts, and submit a provisional booking online with
+            zero upfront stress. Our Senior Tour Specialist will contact you within 15 minutes to review passport/ID
+            details, finalize seat allocation, and assist with online payment or bank transfer.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-question">
+            <span>What is the cancellation and rescheduling policy?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            We provide full refunds for cancellations made up to 15 days prior to departure on domestic tours, and
+            flexible rescheduling options. International departures have clear transparent cancellation windows outlined
+            on every tour details page.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-question">
+            <span>Can I customize a group tour or create a private family tour?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes! If you are traveling with a private family group of 4 or more, our "Plan My Trip" custom builder
+            creates a customized vehicle, private driver, and flexible departure schedule based entirely on your
+            preferences.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       22. FOOTER SECTION
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <!-- Brand Summary -->
+        <div class="footer-brand">
+          <a href="#hero" class="brand-logo" style="color:#ffffff;">
+            <div class="logo-icon-wrap" style="background:#ea580c;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+              </svg>
+            </div>
+            <div>Travel<span class="accent">Ease</span></div>
+          </a>
+          <p>
+            India's most trusted travel discovery and guided tour marketplace. Inspiring travellers with unforgettable
+            journeys across India and the globe.
+          </p>
+          <div style="display:flex; gap:0.75rem; color:#ffffff;">
+            <span style="font-weight:700;">📞 1800 209 3333</span> • <span>✉️ care@travelease.in</span>
+          </div>
+        </div>
+
+        <!-- Col 1: Explore -->
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#group-tours">Kashmir Tours</a></li>
+            <li><a href="#group-tours">Kerala Backwaters</a></li>
+            <li><a href="#group-tours">Rajasthan Heritage</a></li>
+            <li><a href="#group-tours">Himachal & Manali</a></li>
+            <li><a href="#group-tours">Dubai & Europe</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Group Tours -->
+        <div class="footer-col">
+          <h4>Group Holidays</h4>
+          <ul class="footer-links">
+            <li><a href="#group-tours">Family Specials</a></li>
+            <li><a href="#group-tours">Senior Citizen Tours</a></li>
+            <li><a href="#group-tours">Honeymoon Packages</a></li>
+            <li><a href="#group-tours">Spiritual Darshans</a></li>
+            <li><a href="#group-tours">Weekend Getaways</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Tools & Support -->
+        <div class="footer-col">
+          <h4>Travel Tools</h4>
+          <ul class="footer-links">
+            <li><a href="#trip-planner">Custom Trip Planner</a></li>
+            <li><a href="#translate-section">Indian Phrasebook</a></li>
+            <li><a href="javascript:void(0)" onclick="openSavedDrawer()">Saved Trips</a></li>
+            <li><a href="#faq-section">FAQs & Visa Info</a></li>
+            <li><a href="#reviews-section">Traveller Reviews</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Newsletter -->
+        <div class="footer-col">
+          <h4>Get Travel Deals</h4>
+          <p style="font-size:0.8125rem; margin-bottom:0.75rem;">Receive exclusive holiday offers, early-bird discounts
+            & festival departures.</p>
+          <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+            <input type="email" placeholder="Enter your email address..." required>
+            <button type="submit" class="btn btn-primary btn-sm">Subscribe Now</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>
+          © 2026 TravelEase Holidays Private Limited. All rights reserved. Registered under Indian Ministry of Tourism.
+        </div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#faq-section">Privacy Policy</a>
+          <a href="#faq-section">Terms of Booking</a>
+          <a href="#faq-section">Customer Safety</a>
+          <a href="#faq-section">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       8. FULL TOUR DETAILS MODAL (Kesari-Inspired Tabbed View & Sticky Booking)
+       ========================================================================== -->
+  <div class="modal-backdrop" id="tourDetailsModal" role="dialog" aria-modal="true" aria-labelledby="modalTourTitle">
+    <div class="tour-details-dialog">
+      <!-- Modal Top Bar -->
+      <div class="modal-top-bar">
+        <div>
+          <span class="badge badge-bestseller" style="margin-bottom:0.25rem;">Detailed Tour Itinerary</span>
+          <h3 id="modalTourTitle">Amazing Kashmir Paradise</h3>
+        </div>
+        <button class="close-modal-btn" onclick="closeTourDetails()" aria-label="Close Details Modal">✕</button>
+      </div>
+
+      <!-- Modal Body (Two-Column Layout) -->
+      <div class="modal-scrollable-body">
+        <!-- Left Details Column -->
+        <div class="modal-details-col">
+          <!-- Gallery -->
+          <div class="modal-gallery-grid">
+            <img src="" alt="Tour Lead" id="modalLeadImage" class="gallery-lead-img">
+            <div class="gallery-sub-col">
+              <img src="" alt="Tour Sub 1" id="modalSubImage1">
+              <img src="" alt="Tour Sub 2" id="modalSubImage2">
+            </div>
+          </div>
+
+          <!-- Quick Badges -->
+          <div style="display:flex; gap:0.75rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+            <span class="badge" style="background:#dbeafe; color:#1e40af;" id="modalDurationBadge">6 Days / 5
+              Nights</span>
+            <span class="badge" style="background:#fef3c7; color:#92400e;" id="modalRatingBadge">★ 4.9 (384
+              reviews)</span>
+            <span class="badge badge-popular">All Meals Included</span>
+            <span class="badge badge-new">Pure Veg / Jain Options</span>
+          </div>
+
+          <!-- Tab Navigation -->
+          <div class="details-tab-nav" role="tablist">
+            <button class="details-tab-btn active" onclick="switchDetailsTab('overview', this)">Overview</button>
+            <button class="details-tab-btn" onclick="switchDetailsTab('itinerary', this)">Day-by-Day Itinerary</button>
+            <button class="details-tab-btn" onclick="switchDetailsTab('inclusions', this)">Inclusions &
+              Exclusions</button>
+            <button class="details-tab-btn" onclick="switchDetailsTab('hotels', this)">Hotels & Meals</button>
+            <button class="details-tab-btn" onclick="switchDetailsTab('policies', this)">Policies & FAQs</button>
+          </div>
+
+          <!-- Tab 1: Overview -->
+          <div class="tab-pane active" id="tab-overview">
+            <h4 style="font-size:1.1rem; font-weight:700; margin-bottom:0.5rem;">Tour Highlights & Overview</h4>
+            <p id="modalOverviewText" style="color:#475569; line-height:1.7; margin-bottom:1.5rem;"></p>
+
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:1.25rem;">
+              <h5 style="font-weight:700; margin-bottom:0.5rem; color:#1e3a8a;">Why Indian Travellers Love This Tour:
+              </h5>
+              <ul
+                style="padding-left:1.25rem; font-size:0.875rem; color:#475569; display:flex; flex-direction:column; gap:0.4rem;">
+                <li>Comfortable tempo travellers avoiding long tiring bus rides</li>
+                <li>Experienced Tour Manager fluent in Hindi, Marathi, and English</li>
+                <li>Fresh hot Indian tea, breakfast, lunch, and dinner served on time</li>
+                <li>Hassle-free pre-booked monument and cable car tickets</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tab 2: Day-by-Day Itinerary Accordion -->
+          <div class="tab-pane" id="tab-itinerary">
+            <div class="itinerary-timeline" id="modalItineraryAccordion">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Tab 3: Inclusions & Exclusions -->
+          <div class="tab-pane" id="tab-inclusions">
+            <div class="inclusions-exclusions-grid">
+              <div class="inclusion-box">
+                <h4>✓ Tour Inclusions</h4>
+                <ul class="feature-list" id="modalInclusionsList">
+                  <!-- Rendered dynamically -->
+                </ul>
+              </div>
+
+              <div class="exclusion-box">
+                <h4>✕ Tour Exclusions</h4>
+                <ul class="feature-list" id="modalExclusionsList">
+                  <!-- Rendered dynamically -->
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Hotels & Meals -->
+          <div class="tab-pane" id="tab-hotels">
+            <div style="display:flex; flex-direction:column; gap:1.25rem;">
+              <div style="background:#f8fafc; padding:1.25rem; border-radius:12px; border:1px solid #e2e8f0;">
+                <h4 style="font-weight:700; color:#1e3a8a; margin-bottom:0.35rem;">🏨 Accommodation Details</h4>
+                <p id="modalHotelText" style="font-size:0.9375rem; color:#475569;"></p>
+              </div>
+
+              <div style="background:#f8fafc; padding:1.25rem; border-radius:12px; border:1px solid #e2e8f0;">
+                <h4 style="font-weight:700; color:#059669; margin-bottom:0.35rem;">🍽️ Food & Dining Experience</h4>
+                <p id="modalMealsText" style="font-size:0.9375rem; color:#475569;"></p>
+              </div>
+
+              <div style="background:#f8fafc; padding:1.25rem; border-radius:12px; border:1px solid #e2e8f0;">
+                <h4 style="font-weight:700; color:#ea580c; margin-bottom:0.35rem;">🚌 Transportation & Transfers</h4>
+                <p id="modalTransportText" style="font-size:0.9375rem; color:#475569;"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 5: Policies -->
+          <div class="tab-pane" id="tab-policies">
+            <div style="background:#f8fafc; padding:1.25rem; border-radius:12px; border:1px solid #e2e8f0;">
+              <h4 style="font-weight:700; color:#dc2626; margin-bottom:0.5rem;">Cancellation & Rescheduling Policy</h4>
+              <p id="modalPolicyText" style="font-size:0.9375rem; color:#475569; line-height:1.6;"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sticky Booking Column inside Modal -->
+        <div class="sticky-booking-panel">
+          <div class="booking-panel-price">
+            <span style="font-size:0.8125rem; color:#64748b;">Starting from / person</span>
+            <div style="font-size:2rem; font-weight:800; color:#ea580c;" id="modalStickyPrice">₹28,500</div>
+            <span style="font-size:0.75rem; color:#64748b;">Includes star hotels, all meals & transport</span>
+          </div>
+
+          <!-- Departure Date Selector -->
+          <div class="form-group">
+            <label class="form-label" for="modalBookingDepartureSelect">Select Departure Date</label>
+            <select id="modalBookingDepartureSelect" class="form-control">
+              <!-- Rendered dynamically -->
+            </select>
+          </div>
+
+          <!-- Guest Counters -->
+          <div class="form-group">
+            <label class="form-label">Adults (12+ yrs)</label>
+            <div class="guest-counter-row">
+              <span style="font-weight:600;">Number of Adults</span>
+              <div class="counter-btns">
+                <button type="button" class="counter-btn" onclick="updateGuestCount('adults', -1)">−</button>
+                <strong id="modalGuestCount-adults">2</strong>
+                <button type="button" class="counter-btn" onclick="updateGuestCount('adults', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Children (2–11 yrs, 25% Off)</label>
+            <div class="guest-counter-row">
+              <span style="font-weight:600;">Number of Children</span>
+              <div class="counter-btns">
+                <button type="button" class="counter-btn" onclick="updateGuestCount('children', -1)">−</button>
+                <strong id="modalGuestCount-children">0</strong>
+                <button type="button" class="counter-btn" onclick="updateGuestCount('children', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price Calculation Summary -->
+          <div class="booking-price-breakdown">
+            <div class="breakdown-line">
+              <span>Base Fare Total:</span>
+              <strong id="modalBreakdownSubtotal">₹57,000</strong>
+            </div>
+            <div class="breakdown-line">
+              <span>GST (5%):</span>
+              <span id="modalBreakdownGST">₹2,850</span>
+            </div>
+            <div class="breakdown-line total">
+              <span>Grand Total:</span>
+              <span id="modalBreakdownGrandTotal">₹59,850</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg"
+            onclick="const d=document.getElementById('modalBookingDepartureSelect')?.value; const a=parseInt(document.getElementById('modalGuestCount-adults')?.textContent||'2',10); const c=parseInt(document.getElementById('modalGuestCount-children')?.textContent||'0',10); closeTourDetails(); openBookingDrawer(AppState.currentSelectedTour.id, d, a + c);">
+            Proceed to Book Now
+          </button>
+          <div style="text-align:center; font-size:0.75rem; color:#64748b;">
+            🔒 100% Safe & Secure Booking Guarantee
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       11. SAVED TRIPS DRAWER & COMPARE MODAL
+       ========================================================================== -->
+  <div class="saved-trips-drawer" id="savedTripsDrawer" role="dialog" aria-label="Saved Trips Drawer">
+    <div class="drawer-header">
+      <h3 style="font-size:1.15rem; font-weight:800; display:flex; align-items:center; gap:0.5rem;">
+        <span>❤️</span> Your Saved Trips
+      </h3>
+      <button class="close-modal-btn" onclick="closeSavedDrawer()" aria-label="Close Saved Drawer">✕</button>
+    </div>
+
+    <div class="drawer-content-scroll" id="savedTripsList">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <div class="drawer-footer">
+      <button class="btn btn-navy" onclick="openCompareModal()">
+        ⚖️ Compare Saved Tours Side-by-Side
+      </button>
+      <button class="btn btn-outline btn-sm" onclick="closeSavedDrawer()">Continue Browsing</button>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div class="modal-backdrop" id="compareTripsModal" role="dialog" aria-modal="true"
+    aria-labelledby="compareModalTitle">
+    <div class="compare-modal-dialog">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h3 id="compareModalTitle" style="font-size:1.35rem; font-weight:800;">⚖️ Tour Comparison Matrix</h3>
+        <button class="close-modal-btn" onclick="closeCompareModal()">✕</button>
+      </div>
+      <div id="comparisonTableContainer" style="overflow-x:auto;">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SUPABASE AUTHENTICATION MODAL (Sign In / Register / Forgot Password / OAuth)
+       ========================================================================== -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle"
+    onclick="handleAuthBackdropClick(event)">
+    <div class="auth-dialog auth-v2" onclick="event.stopPropagation()">
+      <div class="auth-accent-strip" aria-hidden="true"></div>
+      <button class="close-modal-btn auth-close-btn" id="authCloseBtn" onclick="closeAuthModal()"
+        aria-label="Close login modal">✕</button>
+
+      <div class="auth-header">
+        <div class="brand-logo" style="margin-bottom:0.4rem; justify-content:center;">
+          <div class="logo-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <div>Travel<span class="accent">Ease</span></div>
+        </div>
+        <h2 class="auth-title" id="authModalTitle">Welcome to TravelEase</h2>
+        <p class="auth-subtitle">Secure account powered by Supabase Auth</p>
+      </div>
+
+      <div id="supabaseAuthNotice" class="api-status-banner info" style="display:none; margin-bottom:1rem;"></div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab-btn active" id="sbTabBtn-signin"
+          onclick="switchSupabaseAuthTab('signin')">Sign In</button>
+        <button type="button" class="auth-tab-btn" id="sbTabBtn-register"
+          onclick="switchSupabaseAuthTab('register')">Register</button>
+        <button type="button" class="auth-tab-btn" id="sbTabBtn-forgot"
+          onclick="switchSupabaseAuthTab('forgot')">Reset</button>
+      </div>
+
+      <!-- Pane 1: Sign In -->
+      <div id="sbAuthPane-signin">
+        <form onsubmit="handleSupabaseSignIn(event)">
+          <div class="form-group" style="margin-bottom:0.85rem;">
+            <label class="form-label" for="sbLoginEmail">Email Address</label>
+            <input type="email" id="sbLoginEmail" class="form-control" placeholder="you@example.com" required>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0.85rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+              <label class="form-label" for="sbLoginPassword" style="margin-bottom:0;">Password</label>
+              <button type="button" onclick="switchSupabaseAuthTab('forgot')"
+                style="font-size:0.75rem; color:var(--accent); font-weight:700;">Forgot password?</button>
+            </div>
+            <div style="position:relative;">
+              <input type="password" id="sbLoginPassword" class="form-control" placeholder="Enter your password"
+                required style="padding-right:2.5rem;">
+              <button type="button" class="password-toggle-btn"
+                onclick="togglePasswordVisibility('sbLoginPassword', this)"
+                title="Toggle password visibility">👁️</button>
+            </div>
+          </div>
+
+          <button type="submit" id="sbSignInSubmitBtn" class="btn btn-primary btn-lg" style="width:100%;">Sign
+            In</button>
+        </form>
+
+        <div class="auth-divider"><span>Or continue with</span></div>
+        <button type="button" class="auth-google-pill" onclick="handleSupabaseGoogleLogin()">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path fill="#4285F4"
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+            <path fill="#34A853"
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+            <path fill="#FBBC05"
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+            <path fill="#EA4335"
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+      </div>
+
+      <!-- Pane 2: Register -->
+      <div id="sbAuthPane-register" style="display:none;">
+        <form onsubmit="handleSupabaseRegister(event)">
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label class="form-label" for="sbRegName">Full Name</label>
+            <input type="text" id="sbRegName" class="form-control" placeholder="e.g. Priya Sharma" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label class="form-label" for="sbRegEmail">Email Address</label>
+            <input type="email" id="sbRegEmail" class="form-control" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label class="form-label" for="sbRegPhone">Phone Number (Optional)</label>
+            <input type="tel" id="sbRegPhone" class="form-control" placeholder="+91 98200 12345">
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label class="form-label" for="sbRegPassword">Password (min 8 chars)</label>
+            <div style="position:relative;">
+              <input type="password" id="sbRegPassword" class="form-control" minlength="8" required
+                style="padding-right:2.5rem;">
+              <button type="button" class="password-toggle-btn"
+                onclick="togglePasswordVisibility('sbRegPassword', this)">👁️</button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label class="form-label" for="sbRegConfirmPassword">Confirm Password</label>
+            <div style="position:relative;">
+              <input type="password" id="sbRegConfirmPassword" class="form-control" minlength="8" required
+                style="padding-right:2.5rem;">
+              <button type="button" class="password-toggle-btn"
+                onclick="togglePasswordVisibility('sbRegConfirmPassword', this)">👁️</button>
+            </div>
+          </div>
+          <button type="submit" id="sbRegisterSubmitBtn" class="btn btn-primary btn-lg" style="width:100%;">Create
+            Account</button>
+        </form>
+      </div>
+
+      <!-- Pane 3: Forgot Password -->
+      <div id="sbAuthPane-forgot" style="display:none;">
+        <form onsubmit="handleSupabaseForgotPassword(event)">
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label class="form-label" for="sbForgotEmail">Registered Email Address</label>
+            <input type="email" id="sbForgotEmail" class="form-control" placeholder="you@example.com" required>
+          </div>
+          <button type="submit" id="sbForgotSubmitBtn" class="btn btn-primary btn-lg" style="width:100%;">Send Reset
+            Link</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Recovery / Update Modal -->
+  <div class="modal-backdrop" id="passwordRecoveryModal" role="dialog" aria-modal="true">
+    <div class="flashcard-dialog" style="max-width:440px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 style="font-size:1.2rem; font-weight:800;">🔐 Update Your Password</h3>
+        <button class="close-modal-btn" onclick="closePasswordRecoveryModal()">✕</button>
+      </div>
+      <form onsubmit="handlePasswordUpdateSubmit(event)">
+        <div class="form-group" style="margin-bottom:0.85rem;">
+          <label class="form-label" for="recoveryNewPassword">New Password (min 8 chars)</label>
+          <div style="position:relative;">
+            <input type="password" id="recoveryNewPassword" class="form-control" minlength="8" required
+              style="padding-right:2.5rem;">
+            <button type="button" class="password-toggle-btn"
+              onclick="togglePasswordVisibility('recoveryNewPassword', this)">👁️</button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:1rem;">
+          <label class="form-label" for="recoveryConfirmPassword">Confirm New Password</label>
+          <input type="password" id="recoveryConfirmPassword" class="form-control" minlength="8" required>
+        </div>
+        <div id="recoveryStatusMsg" style="font-size:0.85rem; margin-bottom:0.75rem;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pre-Redirect Booking Review Modal -->
+  <div class="modal-backdrop" id="bookingReviewModal" role="dialog" aria-modal="true">
+    <div class="flashcard-dialog" style="max-width:520px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 style="font-size:1.2rem; font-weight:800;">Review Booking Details</h3>
+        <button class="close-modal-btn" onclick="closeBookingReviewModal()">✕</button>
+      </div>
+      <div id="bookingReviewBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ==========================================================================
+       12. "SHOW THIS TO SOMEONE" COMMUNICATION FLASHCARD MODAL
+       ========================================================================== -->
+  <div class="modal-backdrop" id="flashcardModal" role="dialog" aria-modal="true"
+    onclick="handleFlashcardBackdropClick(event)">
+    <div class="flashcard-dialog" onclick="event.stopPropagation()">
+      <button class="close-modal-btn" style="position:absolute; top:16px; right:16px;" onclick="closeFlashcard()"
+        aria-label="Close modal">✕</button>
+      <div class="flashcard-tag">📱 Show Screen To Local Person / Driver / Hotel Staff</div>
+      <div class="flashcard-big-text" id="flashcardBigText">
+        कृपया मुझे इस होटल के पते पर ले चलिए।
+      </div>
+      <div class="flashcard-sub-text" id="flashcardSubText">
+        "Please take me to this hotel address."
+      </div>
+      <div class="flashcard-pronounce-text" id="flashcardPronounce">
+        Pronunciation: Kripya mujhe is hotel ke pate par le chaliye.
+      </div>
+      <div class="flashcard-hint">
+        💡 Tip: Hold up your phone screen directly to your auto/cab driver or hotel receptionist.
+      </div>
+      <div class="flashcard-actions-row">
+        <button class="btn btn-primary" id="flashcardSpeakBtn" onclick="speakCurrentFlashcard(this)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span>Pronounce Audio Again</span>
+        </button>
+        <button class="btn btn-outline" id="flashcardCopyBtn" onclick="copyFlashcardText(this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copy Text</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       INSTANT BOOKING & RESERVATION MODAL
+       ========================================================================== -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookModalTourTitle">
+    <div class="flashcard-dialog" style="max-width:520px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+        <h3 style="font-size:1.25rem; font-weight:800;">Reserve Your Tour Seat</h3>
+        <button class="close-modal-btn" onclick="closeBookingModal()">✕</button>
+      </div>
+
+      <div
+        style="background:#f8fafc; padding:0.85rem 1rem; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:1.25rem;">
+        <strong id="bookModalTourTitle" style="color:#1e3a8a; font-size:1.05rem;">Tour Name</strong>
+        <div style="font-size:0.8125rem; color:#64748b; margin-top:0.25rem;">Price: <strong id="bookModalRate"
+            style="color:#ea580c;">₹28,500</strong> / person</div>
+      </div>
+
+      <form id="provisionalBookingForm" onsubmit="submitBookingForm(event)">
+        <div class="form-group" style="margin-bottom:0.85rem;">
+          <label class="form-label" for="bookModalDateSelect">Departure Date</label>
+          <select id="bookModalDateSelect" class="form-control"></select>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0.85rem;">
+          <label class="form-label" for="bookModalGuestsInput">Total Travellers</label>
+          <input type="number" id="bookModalGuestsInput" class="form-control" value="2" min="1" max="20"
+            onchange="updateBookingCalculation()">
+        </div>
+
+        <div class="form-group" style="margin-bottom:0.85rem;">
+          <label class="form-label" for="bookCustName">Primary Traveller Name</label>
+          <input type="text" id="bookCustName" class="form-control" placeholder="e.g. Ramesh Kulkarni" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0.85rem;">
+          <label class="form-label" for="bookCustPhone">Mobile Number (For WhatsApp Updates)</label>
+          <input type="tel" id="bookCustPhone" class="form-control" placeholder="e.g. 9820012345" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom:1.25rem;">
+          <label class="form-label" for="bookCustEmail">Email Address</label>
+          <input type="email" id="bookCustEmail" class="form-control" placeholder="e.g. ramesh@example.com" required>
+        </div>
+
+        <div
+          style="background:#fff7ed; border:1px solid #ffedd5; padding:0.85rem; border-radius:10px; margin-bottom:1.25rem; display:flex; justify-content:space-between; align-items:center;">
+          <span>Estimated Total (incl. 5% GST):</span>
+          <strong style="font-size:1.35rem; color:#ea580c;" id="bookModalTotalAmount">₹59,850</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+          Submit Provisional Tour Inquiry
+        </button>
+        <p style="font-size:0.75rem; color:#64748b; text-align:center; margin-top:0.65rem;">
+          Submitting saves a provisional inquiry only — not a confirmed ticket or payment receipt. Our specialist
+          contacts you to confirm seat availability.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js?v=20261216c"></script>
+  <script src="js/locations-directory.js?v=20261216c"></script>
+  <script src="js/supabase-auth.js?v=20261216c"></script>
+  <script src="js/dashboard.js?v=20261216c"></script>
+  <script src="js/flights.js?v=20261216c"></script>
+  <script src="js/restaurants.js?v=20261216c"></script>
+  <script src="js/bookings.js?v=20261216c"></script>
+  <script src="js/maps-weather.js?v=20261216c"></script>
+  <script src="js/planner-assistant-upgrade.js?v=20261216c"></script>
+</body>
+
+</html>
